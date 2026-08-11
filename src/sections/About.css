@@ -1,0 +1,143 @@
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.about-text {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.about-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Hardware -> Firmware -> Software -> AI Flow Visual */
+.about-visual {
+  margin-top: 2rem;
+  padding: 3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.flow-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.flow-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.flow-item:hover .flow-icon {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 25px var(--accent-glow);
+  color: var(--accent);
+}
+
+.flow-item span {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.flow-connector {
+  flex-grow: 1;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.1) 0%, 
+    rgba(0, 229, 255, 0.5) 50%, 
+    rgba(255,255,255,0.1) 100%);
+  position: relative;
+  margin: 0 1rem;
+  top: -15px; /* Offset to align with icons, not text */
+  z-index: 1;
+}
+
+.flow-connector::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px var(--accent);
+  animation: moveSignal 2s infinite linear;
+}
+
+@keyframes moveSignal {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .flow-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .flow-connector {
+    width: 2px;
+    height: 40px;
+    margin: 0;
+    top: 0;
+    background: linear-gradient(180deg, 
+      rgba(255,255,255,0.1) 0%, 
+      rgba(0, 229, 255, 0.5) 50%, 
+      rgba(255,255,255,0.1) 100%);
+  }
+  
+  .flow-connector::after {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: moveSignalVertical 2s infinite linear;
+  }
+  
+  @keyframes moveSignalVertical {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+}
